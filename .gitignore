@@ -1,0 +1,16 @@
+# Zabezpieczenie haseł
+.env
+
+# Cache Pythona
+__pycache__/
+*.pyc
+
+# Pliki tymczasowe i śmieci widoczne na Twoim screenie
+discord_screen.png
+debug_match.png
+*.lnk
+
+# Pliki testowe (jeśli nie chcesz ich pokazywać na GH)
+debug_match.py
+test_click.py
+debug_screenshot.png

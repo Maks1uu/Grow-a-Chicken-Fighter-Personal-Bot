@@ -24,7 +24,7 @@ import cv2
 import numpy as np
 import mss
 import pyautogui
-pyautogui.FAILSAFE = False  # <--- WYŁĄCZENIE BŁĘDU ROGU EKRANU
+pyautogui.FAILSAFE = False
 import keyboard
 
 try:

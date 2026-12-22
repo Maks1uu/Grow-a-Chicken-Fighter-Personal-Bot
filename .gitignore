@@ -1,16 +1,21 @@
-# Zabezpieczenie haseł
+=# Ignorowanie plików środowiskowych
 .env
+*.env
 
-# Cache Pythona
+# Cache i środowiska Pythona
 __pycache__/
 *.pyc
+venv/
+.venv/
 
-# Pliki tymczasowe i śmieci widoczne na Twoim screenie
+# Lokalne śmieci, zrzuty ekranu i testy
 discord_screen.png
 debug_match.png
-*.lnk
-
-# Pliki testowe (jeśli nie chcesz ich pokazywać na GH)
+debug_screenshot.png
 debug_match.py
 test_click.py
-debug_screenshot.png
+*.lnk
+backup_templates/
+build/
+dist/
+*.spec

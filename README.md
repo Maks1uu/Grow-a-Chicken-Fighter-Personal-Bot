@@ -45,6 +45,32 @@ Because OpenCV template matching is scale-sensitive, running Roblox fullscreen, 
 
 > **Note:** Unsigned PyInstaller executables that capture the screen and simulate keyboard/mouse input may trigger false positives in Windows Defender / SmartScreen.
 
+<details>
+<summary><strong>How to set up Discord Webhook & Bot Token (click to expand)</strong></summary>
+
+1. **Create a Discord Webhook (for rebirth notifications):**
+   * Open your private Discord server → right-click a text channel → **Edit Channel** → **Integrations** → **Webhooks**.
+   * Click **New Webhook**, then **Copy Webhook URL**.
+
+2. **Create a Discord Bot (for `!start`, `!stop`, `!screen` commands):**
+   * Go to the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**.
+   * Open the **Bot** tab on the left → click **Reset Token** and copy your token.
+   * Scroll down to **Privileged Gateway Intents**, enable **Message Content Intent**, and click **Save Changes** *(required for reading `!` commands)*.
+   * Go to **OAuth2** → **URL Generator**:
+     * Under **Scopes**, check `bot`.
+     * Under **Bot Permissions**, check `View Channels`, `Send Messages`, `Attach Files`, and `Read Message History`.
+   * Open the generated URL at the bottom and invite the bot to your private server.
+
+3. **Save credentials in `.env`:**
+   * Copy `.env.example` and rename it to `.env` (in the same folder as `rebirth_bot.exe` / `rebirth_bot.py`).
+   * Paste both values inside without quotes or extra spaces:
+     ```env
+     DISCORD_BOT_TOKEN=paste_your_bot_token_here
+     DISCORD_WEBHOOK_URL=paste_your_webhook_url_here
+     ```
+
+</details>
+
 ### Option 2: Run from Source
 ```bash
 git clone [https://github.com/Maks1uu/Grow-a-Chicken-Fighter-Personal-Bot.git](https://github.com/Maks1uu/Grow-a-Chicken-Fighter-Personal-Bot.git)

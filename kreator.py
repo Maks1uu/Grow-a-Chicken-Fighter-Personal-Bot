@@ -1,13 +1,15 @@
+import sys
 import cv2
 import numpy as np
 import mss
 import time
 from pathlib import Path
 
-# Ścieżka do folderu z szablonami (tam gdzie leży skrypt)
-SCRIPT_DIR = Path(__file__).resolve().parent
+if getattr(sys, "frozen", False):
+    SCRIPT_DIR = Path(sys.executable).resolve().parent
+else:
+    SCRIPT_DIR = Path(__file__).resolve().parent
 
-# Lista wszystkich Twoich szablonów z bota
 TEMPLATES = [
     "template_rebirth_ready.png",
     "template_retreat.png",
@@ -21,7 +23,9 @@ TEMPLATES = [
     "template_milestones.png",
     "template_claim_all.png",
     "template_reconnect.png",
-    "template_enter_tower_alt.png"
+    "template_enter_tower_alt.png",
+    "template_rebirth_continue.png",
+    "template_rebirth_close_x.png"
 ]
 
 def main():
@@ -46,12 +50,10 @@ def main():
     print(f"\n[AKCJA] Za 3 sekundy zrobię zrzut ekranu.")
     print("Otwórz grę i upewnij się, że widać to, co chcesz wyciąć!")
     
-    # Odliczanie, żebyś zdążył kliknąć w okno gry
     for i in range(3, 0, -1):
         print(f"... {i}")
         time.sleep(1)
 
-    # Robimy zdjęcie ekranu (dokładnie tak, jak widzi to Twój bot)
     with mss.mss() as sct:
         monitor = sct.monitors[1]
         shot = sct.grab(monitor)
@@ -60,11 +62,9 @@ def main():
         
     print("\n>>> Zaznacz myszką obszar. Nacisnij ENTER lub SPACJĘ, aby zapisać. Naciśnij C, aby anulować. <<<")
     
-    # Otwiera okno z podglądem i możliwością zaznaczania
     roi = cv2.selectROI("Kreator Szablonow (Wcisnij ENTER zeby zapisac)", img_bgr, showCrosshair=True, fromCenter=False)
     cv2.destroyAllWindows()
     
-    # roi zwraca tuplę: (x, y, szerokość, wysokość)
     if roi != (0, 0, 0, 0):
         x, y, w, h = roi
         cropped_img = img_bgr[y:y+h, x:x+w]

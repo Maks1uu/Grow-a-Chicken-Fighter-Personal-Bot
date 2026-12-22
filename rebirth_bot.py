@@ -125,7 +125,6 @@ def load_template(path, required=True):
         if required:
             print(f"[BLAD] Nie ma takiego pliku: {path}")
         return None
-    # ZMIANA: Wracamy do IMREAD_COLOR
     img = cv2.imread(str(path), cv2.IMREAD_COLOR) 
     if img is None:
         if required:
@@ -227,7 +226,7 @@ def human_click(x, y):
     ctypes.windll.user32.mouse_event(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0)
     time.sleep(0.1)
     
-    # 3. ANTY-HOVER (Poprawione na 150, 150)
+    # 3. ANTY-HOVER 
     pyautogui.moveTo(150, 150)
 
 
@@ -264,7 +263,7 @@ def anti_afk_movement():
         
         time.sleep(0.1)
         
-        # ...i powrót kamery w lewo do punktu wyjścia
+        # Powrót kamery w lewo do punktu wyjścia
         keyboard.press('left')
         time.sleep(0.15)
         keyboard.release('left')
@@ -368,7 +367,6 @@ def try_rebirth(sct, monitor):
     print("[BOT] Czekam na pełne załadowanie panelu (4 sekundy)...")
     time.sleep(4.0) 
     
-    # --- NOWY SYSTEM UPARTEGO KLIKANIA REBIRTHA ---
     for proba in range(1, 3):
         screen2 = grab_screen(sct, monitor)
         pos2, score2 = find_on_screen(screen2, template_confirm, threshold=0.75) 
@@ -382,7 +380,6 @@ def try_rebirth(sct, monitor):
                 pyautogui.moveTo(150, 150) # Anty-hover po każdym kliku
                 time.sleep(0.6) # Krótka przerwa na reakcję gry
                 
-                # Sprawdzamy, czy przycisk zniknął
                 screen_check = grab_screen(sct, monitor)
                 pos_check, _ = find_on_screen(screen_check, template_confirm, threshold=0.75)
                 
@@ -390,7 +387,6 @@ def try_rebirth(sct, monitor):
                     print(f"[BOT] Przycisk zniknął! Rebirth wykonany.")
                     CURRENT_REBIRTH += 1
                     
-                    # Zliczanie średniej
                     duration = time.time() - last_rebirth_time
                     last_rebirth_time = time.time()
                     
@@ -400,7 +396,6 @@ def try_rebirth(sct, monitor):
                     
                     if app: app.update_rebirth_ui(CURRENT_REBIRTH)
                     
-                    # NOWE: klikamy CONTINUE, a potem X
                     dismiss_post_rebirth_popups(sct, monitor)
                     
                     send_discord_webhook(CURRENT_REBIRTH, duration, avg_duration)
@@ -412,7 +407,7 @@ def try_rebirth(sct, monitor):
                 print(f"[BOT] Gra blokuje Rebirth... klikam ponownie ({klikniecia}/15)")
             
             print("[BOT] Poddaję się po 15 próbach. Odrzucam Rebirth.")
-            break # Wychodzi z pętli do sprawdzania Milestones/krzyżyka
+            break
         time.sleep(0.5)
         
     # -----------------------------------------------
@@ -549,7 +544,6 @@ def discord_bot_thread_loop():
                         monitor = sct.monitors[1]
                         shot = sct.grab(monitor)
                         img = np.array(shot)
-                        # Specjalna konwersja na BGR, żeby kolory na zdjęciu nie były zepsute
                         img_bgr = cv2.cvtColor(img, cv2.COLOR_BGRA2BGR)
                         screen_path = str(SCRIPT_DIR / "discord_screen.png")
                         cv2.imwrite(screen_path, img_bgr)
@@ -637,7 +631,7 @@ def bot_thread_loop():
                     session_rebirths = 0
                     session_total_time = 0.0
                     bot_needs_reset = False
-                    pyautogui.moveTo(150, 150) # Bezpieczniejsze porzucenie kursora
+                    pyautogui.moveTo(150, 150)
                     focus_roblox_window()
                     print("[BOT] Stan zresetowany! Statystyki wyzerowane. Zaczynam od nowa w trybie ENTER_TOWER.")
 
@@ -672,7 +666,6 @@ def bot_thread_loop():
                             pyautogui.moveTo(150, 150)
                             time.sleep(10.0)
                             
-                        # Niezależnie od tego, czy był na wieży, wymusza Rebirth
                         if try_rebirth(sct, monitor):
                             state = "ENTER_TOWER"
                         else:
@@ -680,7 +673,6 @@ def bot_thread_loop():
                         state_started_at = time.time()
                         continue
                 
-                # Dodatkowe sprawdzenie, czy wisi sam wykrzyknik
                 pos_rebirth_excl, _ = find_on_screen(screen, template_rebirth, threshold=REBIRTH_MATCH_THRESHOLD)
                 if pos_rebirth_excl:
                     if try_rebirth(sct, monitor):

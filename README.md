@@ -73,7 +73,7 @@ Because OpenCV template matching is scale-sensitive, running Roblox fullscreen, 
 
 ### Option 2: Run from Source
 ```bash
-git clone [https://github.com/Maks1uu/Grow-a-Chicken-Fighter-Personal-Bot.git](https://github.com/Maks1uu/Grow-a-Chicken-Fighter-Personal-Bot.git)
+git clone https://github.com/Maks1uu/Grow-a-Chicken-Fighter-Personal-Bot.git
 cd Grow-a-Chicken-Fighter-Personal-Bot
 pip install -r requirements.txt
 python rebirth_bot.py
